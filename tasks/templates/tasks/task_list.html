@@ -1,0 +1,21 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>My learning tasks</h1>
+<p>Plan what to learn, then mark each task as complete.</p>
+<ul class="task-list">
+    {% for task in tasks %}
+    <li>
+        <div>
+            <a class="{% if task.completed %}completed{% endif %}" href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a>
+            <span class="status">{% if task.completed %}Complete{% else %}To do{% endif %}</span>
+        </div>
+        <form method="post" action="{% url 'tasks:toggle' task.pk %}">
+            {% csrf_token %}
+            <button type="submit">{% if task.completed %}Mark to do{% else %}Mark complete{% endif %}</button>
+        </form>
+    </li>
+    {% empty %}
+    <li>No tasks yet. <a href="{% url 'tasks:create' %}">Add your first task.</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

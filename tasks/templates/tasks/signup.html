@@ -1,0 +1,12 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Sign up | Classroom Tasks{% endblock %}
+{% block content %}
+<h1>A little progress, every day.</h1>
+<p>Create a student account to keep track of your learning.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create account</button>
+</form>
+<p>Already a student? <a href="{% url 'login' %}">Log in</a>.</p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'tasks/base.html' %}
+{% block title %}{{ task.title }} | Classroom Tasks{% endblock %}
+{% block content %}
+<h1 class="{% if task.completed %}completed{% endif %}">{{ task.title }}</h1>
+<p>{% if task.completed %}Complete{% else %}To do{% endif %}</p>
+{{ task.description|linebreaks }}
+<p>Created: {{ task.created_at|date:"M j, Y, H:i" }}</p>
+<p class="actions">
+    <a href="{% url 'tasks:edit' task.pk %}">Edit</a>
+    <a href="{% url 'tasks:delete' task.pk %}">Delete</a>
+    <a href="{% url 'tasks:list' %}">Back to tasks</a>
+</p>
+{% endblock %}
